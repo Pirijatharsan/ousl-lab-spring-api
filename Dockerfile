@@ -10,7 +10,8 @@ RUN mvn clean package -DskipTests -B
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
-RUN addgroup -S ouslgroup && adduser -S ousluser -G ouslgroup
+RUN apk update && apk upgrade --no-cache \
+    && addgroup -S ouslgroup && adduser -S ousluser -G ouslgroup
 COPY --from=build /app/target/ousl-lab-spring-api-0.0.1-SNAPSHOT.jar app.jar
 RUN chown -R ousluser:ouslgroup /app
 
