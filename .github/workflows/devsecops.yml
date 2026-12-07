@@ -2,7 +2,7 @@ name: OUSL Lab DevSecOps Pipeline
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ['main']
 
 env:
   ECR_REPOSITORY: ousl-lab-api
@@ -59,7 +59,7 @@ jobs:
           docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG $ECR_REGISTRY/$ECR_REPOSITORY:latest
 
       - name: Scan Image for Critical Vulnerabilities with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: '${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}'
           format: 'table'
